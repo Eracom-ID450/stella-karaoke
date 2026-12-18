@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Stella - Opium of the people</title>
+  </head>
+  <body>
+    <a id="retour" href="index.html">Retour</a>
+    <button id="pause">Pause</button>
+
+    <h1>PROJET DE STELLA</h1>
+
+    <main id="stage"></main>
+
+    <script src="karaoke.js"></script>
+    <script type="module">
+      const stage = document.getElementById("stage");
+      const boutonPause = document.getElementById("pause");
+
+      const k = new Karaoke(stage, {
+        compressWhitespace: true,
+        oneLine: false,
+      });
+      await k.load("opium.lrc");
+
+      // La page suit les paroles : la ligne en cours reste au centre
+      const suivre = () => {
+        const ligne = stage.querySelector(".karaoke-current");
+        if (ligne) {
+          ligne.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      };
+
+      new MutationObserver(suivre).observe(stage, {
+        subtree: true,
+        childList: true,
+        attributes: true,
+        attributeFilter: ["class"],
+      });
+
+      // Bouton Pause / Reprendre
+      let enPause = false;
+      boutonPause.addEventListener("click", () => {
+        if (enPause) {
+          k.play();
+          boutonPause.textContent = "Pause";
+        } else {
+          k.pause();
+          boutonPause.textContent = "Reprendre";
+        }
+        enPause = !enPause;
+      });
+
+      k.play();
+    </script>
+  </body>
+</html>
