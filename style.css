@@ -128,3 +128,18 @@ h2 {
   background: rgb(255, 24, 24);
   color: #000;
 }
+
+/* voile sombre sur le GIF de fond */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6); /* 0 = GIF normal, 1 = tout noir */
+  z-index: -1;
+}
+
+html.accueil,
+body.accueil {
+  height: 100vh;
+  overflow: hidden;
+}
